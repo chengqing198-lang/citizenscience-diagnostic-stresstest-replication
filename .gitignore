@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.aux.xml
+.DS_Store
+Thumbs.db
+raw_data/

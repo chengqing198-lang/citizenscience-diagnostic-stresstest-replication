@@ -1,0 +1,36 @@
+{
+  "title": "When Do Citizen-Science Ecological Claims Survive Effort, Attention, and Sparsity Auditing? A Cross-Platform Diagnostic Stress-Test Across Four Flagship Studies — replication package",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Wang, Chenchen",
+      "orcid": "0009-0005-4884-3861",
+      "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences, Xishuangbanna 666303, China; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation, Menglun 666303, China; University of Chinese Academy of Sciences, Beijing 100049, China"
+    }
+  ],
+  "description": "Deterministic replication code, all 11 audited empirical summary tables (Tables S1-S11) and machine-readable metric summary across four flagship citizen-science studies (Zhang et al. 2026 Science; Estien et al. 2024 PNAS; Schrimpf et al. 2021 Science Advances; Mandeville et al. 2023 Communications Earth & Environment; 4.85 million pooled observational units), 33-reference verified bibliography, and four 159.2 mm pure-vector figures (Figs. 1-4).",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "citizen science",
+    "sampling effort bias",
+    "safe operating space",
+    "rarefaction",
+    "causal panel inference",
+    "protected areas",
+    "eBird",
+    "iNaturalist",
+    "GBIF",
+    "biodiversity monitoring"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24909130",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}
