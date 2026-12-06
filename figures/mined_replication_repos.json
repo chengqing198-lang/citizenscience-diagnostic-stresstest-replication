@@ -1,0 +1,157 @@
+﻿{
+    "queries":  [
+                    {
+                        "query":  "specification curve econometrics matplotlib",
+                        "github":  [
+
+                                   ],
+                        "zenodo":  [
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Replication package for: \"A Dynamic Nonlinear Panel Decomposition Model for the Global Environmental Kuznets Curve\"",
+                                           "doi":  "10.5281/zenodo.23883156",
+                                           "html_url":  "https://zenodo.org/records/23883156",
+                                           "license":  "cc-by-4.0",
+                                           "publication_date":  "2026-11-02"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "curved-text",
+                                           "doi":  "10.5281/zenodo.24310122",
+                                           "html_url":  "https://zenodo.org/records/24310122",
+                                           "license":  "mit-license",
+                                           "publication_date":  "2026-11-17"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "wright-group/attune: 0.5.1",
+                                           "doi":  "10.5281/zenodo.15256985",
+                                           "html_url":  "https://zenodo.org/records/15256985",
+                                           "license":  "mit-license",
+                                           "publication_date":  "2025-04-21"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Replication Package for: Fuzzy Filtering with Cointegration Preservation: Asymptotic Theory for Overlapping Regime Dynamics",
+                                           "doi":  "10.5281/zenodo.21384337",
+                                           "html_url":  "https://zenodo.org/records/21384337",
+                                           "license":  "cc-by-4.0",
+                                           "publication_date":  "2026-07-15"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "qi-net: QUINE",
+                                           "doi":  "10.5281/zenodo.32602",
+                                           "html_url":  "https://zenodo.org/records/32602",
+                                           "license":  "other-open",
+                                           "publication_date":  "2015-10-24"
+                                       }
+                                   ],
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "query":  "citizen science biodiversity figure ggplot2",
+                        "github":  [
+
+                                   ],
+                        "zenodo":  [
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "mecoda-minka: Python library for MINKA platform",
+                                           "doi":  "10.5281/zenodo.18186230",
+                                           "html_url":  "https://zenodo.org/records/18186230",
+                                           "license":  "cc-by-4.0",
+                                           "publication_date":  "2026-01-08"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Source code and Supplementary material for \"Using citizen science to parse climatic and landcover influences on bird occupancy within a trop",
+                                           "doi":  "10.5281/zenodo.6501805",
+                                           "html_url":  "https://zenodo.org/records/6501805",
+                                           "license":  "other-open",
+                                           "publication_date":  "2022-04-28"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "coreytcallaghan/BIOS-22-0126: Callaghan et al. Experimental evidence that behavioral nudges in citizen science projects can improve biodiver",
+                                           "doi":  "10.5281/zenodo.7589542",
+                                           "html_url":  "https://zenodo.org/records/7589542",
+                                           "license":  "other-open",
+                                           "publication_date":  "2023-01-31"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Source code for Using citizen science to parse climatic and landcover influences on bird occupancy within a tropical biodiversity hotspot",
+                                           "doi":  "10.5281/zenodo.4394079",
+                                           "html_url":  "https://zenodo.org/records/4394079",
+                                           "license":  "lgpl-3.0",
+                                           "publication_date":  "2020-12-26"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Supplementary Material for Using citizen science to parse climatic and landcover influences on bird occupancy within a tropical biodiversity",
+                                           "doi":  "10.5281/zenodo.4394080",
+                                           "html_url":  "https://zenodo.org/records/4394080",
+                                           "license":  "lgpl-3.0",
+                                           "publication_date":  "2020-12-26"
+                                       }
+                                   ],
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "query":  "ecology protected areas rarefaction plot",
+                        "github":  [
+
+                                   ],
+                        "zenodo":  [
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Data and code from: Thresholding species distribution models: Simple approaches for land-use planning in multifunctional landscapes",
+                                           "doi":  "10.5281/zenodo.14991285",
+                                           "html_url":  "https://zenodo.org/records/14991285",
+                                           "license":  "cc-by-4.0",
+                                           "publication_date":  "2025-11-27"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Analysis code for \u0027An integrated population model to estimate ungulate demographic rates from camera data: A case study with wood bison\u0027",
+                                           "doi":  "10.5281/zenodo.24474148",
+                                           "html_url":  "https://zenodo.org/records/24474148",
+                                           "license":  "apache2.0",
+                                           "publication_date":  "2026-11-23"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Marine protected areas marginally offset anthropogenic declines in tropical reef fish contributions to nature and people",
+                                           "doi":  "10.5281/zenodo.17602543",
+                                           "html_url":  "https://zenodo.org/records/17602543",
+                                           "license":  "gpl-2.0",
+                                           "publication_date":  "2025-11-13"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "wx-ecology/PA_Islandization: Islandization of Terrestrial Protected Areas: code and instructions",
+                                           "doi":  "10.5281/zenodo.8030963",
+                                           "html_url":  "https://zenodo.org/records/8030963",
+                                           "license":  "other-open",
+                                           "publication_date":  "2023-06-12"
+                                       },
+                                       {
+                                           "source":  "zenodo",
+                                           "title":  "Code and data from: Global conservation of species\u0027 niches",
+                                           "doi":  "10.5281/zenodo.1035485",
+                                           "html_url":  "https://zenodo.org/records/1035485",
+                                           "license":  "agpl-3.0-or-later",
+                                           "publication_date":  "2020-03-14"
+                                       }
+                                   ],
+                        "errors":  [
+
+                                   ]
+                    }
+                ]
+}

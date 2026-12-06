@@ -1,0 +1,334 @@
+{
+  "passed": true,
+  "width_target_pt": 451.27559055118104,
+  "width_tolerance_pt": 0.1,
+  "max_canvas_overflow_pt": 1,
+  "max_overlap_pt2": 1,
+  "png_target_dpi": 600,
+  "candidates": {
+    "Fig1_variant_A": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 42,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig1_variant_B": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 42,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig1_variant_C": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 42,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig2_variant_A": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 44,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig2_variant_B": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 44,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig2_variant_C": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 44,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig3_variant_A": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 52,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig3_variant_B": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 52,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig3_variant_C": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 52,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig4_variant_A": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 101,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig4_variant_B": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 101,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    },
+    "Fig4_variant_C": {
+      "passed": true,
+      "pdf": {
+        "passed": true,
+        "pages": 1,
+        "width_pt": 451.2756042480469,
+        "height_pt": 316.79998779296875,
+        "embedded_images": 0,
+        "displayed_images": 0,
+        "text_spans": 101,
+        "clipped": [],
+        "overlaps": []
+      },
+      "png": {
+        "passed": true,
+        "mode": "RGB",
+        "pixels": [
+          3760,
+          2640
+        ],
+        "dpi": [
+          599.9988,
+          599.9988
+        ],
+        "white_corner": true
+      }
+    }
+  }
+}
