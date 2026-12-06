@@ -1,0 +1,667 @@
+{
+  "verified": 33,
+  "failed": [],
+  "references": [
+    {
+      "key": "zhang2026science",
+      "doi": "10.1126/science.aee0747",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Zhang, Huiming",
+        "Zhang, Aixin",
+        "Wu, Kai",
+        "Cai, Yinyin",
+        "Li, Shanjun",
+        "Wang, Shouyang",
+        "Qiu, Yueming (Lucy)",
+        "Huang, Shoujun",
+        "Phan, Thi Thuc Anh"
+      ],
+      "year": 2026,
+      "title": "China’s solar expansion policy reduces bird diversity",
+      "journal": "Science",
+      "volume": "393",
+      "issue": "6813",
+      "page": "831-836"
+    },
+    {
+      "key": "estien2024pnas",
+      "doi": "10.1073/pnas.2321441121",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Estien, Cesar O.",
+        "Fidino, Mason",
+        "Wilkinson, Christine E.",
+        "Morello-Frosch, Rachel",
+        "Schell, Christopher J."
+      ],
+      "year": 2024,
+      "title": "Historical redlining is associated with disparities in wildlife biodiversity in four California cities",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "volume": "121",
+      "issue": "25",
+      "page": ""
+    },
+    {
+      "key": "schrimpf2021sciadv",
+      "doi": "10.1126/sciadv.abf5073",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Schrimpf, Michael B.",
+        "Des Brisay, Paulson G.",
+        "Johnston, Alison",
+        "Smith, Adam C.",
+        "Sánchez-Jasso, Jessica",
+        "Robinson, Barry G.",
+        "Warrington, Miyako H.",
+        "Mahony, Nancy A.",
+        "Horn, Andrew G.",
+        "Strimas-Mackey, Matthew",
+        "Fahrig, Lenore",
+        "Koper, Nicola"
+      ],
+      "year": 2021,
+      "title": "Reduced human activity during COVID-19 alters avian land use across North America",
+      "journal": "Science Advances",
+      "volume": "7",
+      "issue": "39",
+      "page": ""
+    },
+    {
+      "key": "mandeville2023cee",
+      "doi": "10.1038/s43247-023-00906-2",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Mandeville, Caitlin P.",
+        "Nilsen, Erlend B.",
+        "Herfindal, Ivar",
+        "Finstad, Anders G."
+      ],
+      "year": 2023,
+      "title": "Participatory monitoring drives biodiversity knowledge in global protected areas",
+      "journal": "Communications Earth & Environment",
+      "volume": "4",
+      "issue": "1",
+      "page": ""
+    },
+    {
+      "key": "han2026ecoevorxiv",
+      "doi": "10.32942/x2sq4h",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Han, Weipeng"
+      ],
+      "year": 2026,
+      "title": "Comment on “China’s solar expansion policy reduces bird diversity”",
+      "journal": "EcoEvoRxiv (preprint)",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "ding2026ecoevorxiv",
+      "doi": "10.32942/x23x30",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Ding, Chenchen",
+        "Liu, Yang",
+        "Zhang, Zhengwang",
+        "Wang, Zhiheng"
+      ],
+      "year": 2026,
+      "title": "The reported decline in bird diversity tracks birdwatching effort, not birds",
+      "journal": "EcoEvoRxiv (preprint)",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "liu2026ecoevorxiv",
+      "doi": "10.32942/x21h50",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Liu, Canran"
+      ],
+      "year": 2026,
+      "title": "Nonlinear survey-effort adjustment removes the reported bird-diversity effect",
+      "journal": "EcoEvoRxiv (preprint)",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "li2026ssrn",
+      "doi": "10.2139/ssrn.7395599",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Li, Oliver Zhen",
+        "Wang, Shirley Jiexuan"
+      ],
+      "year": 2026,
+      "title": "There Is No Evidence That China's Solar Expansion Policy Reduces Bird Diversity",
+      "journal": "SSRN Working Paper",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "lai2026stati",
+      "doi": "10.48130/stati-0026-0017",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Lai, Jiangshan",
+        "Zhang, Shuang"
+      ],
+      "year": 2026,
+      "title": "Statistical significance should not be conflated with explanatory importance: a comment on \"China's solar expansion policy reduces bird diversity\"",
+      "journal": "Statistics Innovation",
+      "volume": "3",
+      "issue": "1",
+      "page": "0-0"
+    },
+    {
+      "key": "schell2020science",
+      "doi": "10.1126/science.aay4497",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Schell, Christopher J.",
+        "Dyson, Karen",
+        "Fuentes, Tracy L.",
+        "Des Roches, Simone",
+        "Harris, Nyeema C.",
+        "Miller, Danica Sterud",
+        "Woelfle-Erskine, Cleo A.",
+        "Lambert, Max R."
+      ],
+      "year": 2020,
+      "title": "The ecological and evolutionary consequences of systemic racism in urban environments",
+      "journal": "Science",
+      "volume": "369",
+      "issue": "6510",
+      "page": ""
+    },
+    {
+      "key": "ellissoto2023nhb",
+      "doi": "10.1038/s41562-023-01688-5",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Ellis-Soto, Diego",
+        "Chapman, Melissa",
+        "Locke, Dexter H."
+      ],
+      "year": 2023,
+      "title": "Historical redlining is associated with increasing geographical disparities in bird biodiversity sampling in the United States",
+      "journal": "Nature Human Behaviour",
+      "volume": "7",
+      "issue": "11",
+      "page": "1869-1877"
+    },
+    {
+      "key": "cazalis2020natcomm",
+      "doi": "10.1038/s41467-020-18230-0",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Cazalis, Victor",
+        "Princé, Karine",
+        "Mihoub, Jean-Baptiste",
+        "Kelly, Joseph",
+        "Butchart, Stuart H. M.",
+        "Rodrigues, Ana S. L."
+      ],
+      "year": 2020,
+      "title": "Effectiveness of protected areas in conserving tropical forest birds",
+      "journal": "Nature Communications",
+      "volume": "11",
+      "issue": "1",
+      "page": ""
+    },
+    {
+      "key": "cordier2024cobi",
+      "doi": "10.1111/cobi.14371",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Cordier, Javier M.",
+        "Osorio‐Olvera, Luis",
+        "Huais, Pablo Y.",
+        "Tomba, Ana N.",
+        "Villalobos, Fabricio",
+        "Nori, Javier"
+      ],
+      "year": 2025,
+      "title": "Capability of big data to capture threatened vertebrate diversity in protected areas",
+      "journal": "Conservation Biology",
+      "volume": "39",
+      "issue": "1",
+      "page": ""
+    },
+    {
+      "key": "chao2012ecology",
+      "doi": "10.1890/11-1952.1",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Chao, Anne",
+        "Jost, Lou"
+      ],
+      "year": 2012,
+      "title": "Coverage‐based rarefaction and extrapolation: standardizing samples by completeness rather than size",
+      "journal": "Ecology",
+      "volume": "93",
+      "issue": "12",
+      "page": "2533-2547"
+    },
+    {
+      "key": "gotelli2001ecolett",
+      "doi": "10.1046/j.1461-0248.2001.00230.x",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Gotelli, Nicholas J.",
+        "Colwell, Robert K."
+      ],
+      "year": 2001,
+      "title": "Quantifying biodiversity: procedures and pitfalls in the measurement and comparison of species richness",
+      "journal": "Ecology Letters",
+      "volume": "4",
+      "issue": "4",
+      "page": "379-391"
+    },
+    {
+      "key": "isaac2014mee",
+      "doi": "10.1111/2041-210X.12254",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Isaac, Nick J. B.",
+        "van Strien, Arco J.",
+        "August, Tom A.",
+        "de Zeeuw, Marnix P.",
+        "Roy, David B."
+      ],
+      "year": 2014,
+      "title": "Statistics for citizen science: extracting signals of change from noisy ecological data",
+      "journal": "Methods in Ecology and Evolution",
+      "volume": "5",
+      "issue": "10",
+      "page": "1052-1060"
+    },
+    {
+      "key": "johnston2021ddi",
+      "doi": "10.1111/ddi.13271",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Johnston, Alison",
+        "Hochachka, Wesley M.",
+        "Strimas‐Mackey, Matthew E.",
+        "Ruiz Gutierrez, Viviana",
+        "Robinson, Orin J.",
+        "Miller, Eliot T.",
+        "Auer, Tom",
+        "Kelling, Steve T.",
+        "Fink, Daniel"
+      ],
+      "year": 2021,
+      "title": "Analytical guidelines to increase the value of community science data: An example using eBird data to estimate species distributions",
+      "journal": "Diversity and Distributions",
+      "volume": "27",
+      "issue": "7",
+      "page": "1265-1277"
+    },
+    {
+      "key": "boyd2022mee",
+      "doi": "10.1111/2041-210x.13857",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Boyd, Robin J.",
+        "Powney, Gary D.",
+        "Burns, Fiona",
+        "Danet, Alain",
+        "Duchenne, François",
+        "Grainger, Matthew J.",
+        "Jarvis, Susan G.",
+        "Martin, Gabrielle",
+        "Nilsen, Erlend B.",
+        "Porcher, Emmanuelle",
+        "Stewart, Gavin B.",
+        "Wilson, Oliver J.",
+        "Pescott, Oliver L."
+      ],
+      "year": 2022,
+      "title": "ROBITT : A tool for assessing the risk‐of‐bias in studies of temporal trends in ecology",
+      "journal": "Methods in Ecology and Evolution",
+      "volume": "13",
+      "issue": "7",
+      "page": "1497-1507"
+    },
+    {
+      "key": "rocchini2023npjbiodiv",
+      "doi": "10.1038/s44185-023-00014-6",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Rocchini, Duccio",
+        "Tordoni, Enrico",
+        "Marchetto, Elisa",
+        "Marcantonio, Matteo",
+        "Barbosa, A. Márcia",
+        "Bazzichetto, Manuele",
+        "Beierkuhnlein, Carl",
+        "Castelnuovo, Elisa",
+        "Gatti, Roberto Cazzolla",
+        "Chiarucci, Alessandro",
+        "Chieffallo, Ludovico",
+        "Da Re, Daniele",
+        "Di Musciano, Michele",
+        "Foody, Giles M.",
+        "Gabor, Lukas",
+        "Garzon-Lopez, Carol X.",
+        "Guisan, Antoine",
+        "Hattab, Tarek",
+        "Hortal, Joaquin",
+        "Kunin, William E.",
+        "Jordán, Ferenc",
+        "Lenoir, Jonathan",
+        "Mirri, Silvia",
+        "Moudrý, Vítězslav",
+        "Naimi, Babak",
+        "Nowosad, Jakub",
+        "Sabatini, Francesco Maria",
+        "Schweiger, Andreas H.",
+        "Šímová, Petra",
+        "Tessarolo, Geiziane",
+        "Zannini, Piero",
+        "Malavasi, Marco"
+      ],
+      "year": 2023,
+      "title": "A quixotic view of spatial bias in modelling the distribution of species and their diversity",
+      "journal": "npj Biodiversity",
+      "volume": "2",
+      "issue": "1",
+      "page": ""
+    },
+    {
+      "key": "backstrom2024ibis",
+      "doi": "10.1111/ibi.13343",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Backstrom, Louis J.",
+        "Callaghan, Corey T.",
+        "Worthington, Hannah",
+        "Fuller, Richard A.",
+        "Johnston, Alison"
+      ],
+      "year": 2025,
+      "title": "Estimating sampling biases in citizen science datasets",
+      "journal": "Ibis",
+      "volume": "167",
+      "issue": "1",
+      "page": "73-87"
+    },
+    {
+      "key": "troudet2017scirep",
+      "doi": "10.1038/s41598-017-09084-6",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Troudet, Julien",
+        "Grandcolas, Philippe",
+        "Blin, Amandine",
+        "Vignes-Lebbe, Régine",
+        "Legendre, Frédéric"
+      ],
+      "year": 2017,
+      "title": "Taxonomic bias in biodiversity data and societal preferences",
+      "journal": "Scientific Reports",
+      "volume": "7",
+      "issue": "1",
+      "page": ""
+    },
+    {
+      "key": "hughes2021ecography",
+      "doi": "10.1111/ecog.05926",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Hughes, Alice C.",
+        "Orr, Michael C.",
+        "Ma, Keping",
+        "Costello, Mark J.",
+        "Waller, John",
+        "Provoost, Pieter",
+        "Yang, Qinmin",
+        "Zhu, Chaodong",
+        "Qiao, Huijie"
+      ],
+      "year": 2021,
+      "title": "Sampling biases shape our view of the natural world",
+      "journal": "Ecography",
+      "volume": "44",
+      "issue": "9",
+      "page": "1259-1269"
+    },
+    {
+      "key": "simonsohn2020nhb",
+      "doi": "10.1038/s41562-020-0912-z",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Simonsohn, Uri",
+        "Simmons, Joseph P.",
+        "Nelson, Leif D."
+      ],
+      "year": 2020,
+      "title": "Specification curve analysis",
+      "journal": "Nature Human Behaviour",
+      "volume": "4",
+      "issue": "11",
+      "page": "1208-1214"
+    },
+    {
+      "key": "fink2020ecoapp",
+      "doi": "10.1002/eap.2056",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Fink, Daniel",
+        "Auer, Tom",
+        "Johnston, Alison",
+        "Ruiz‐Gutierrez, Viviana",
+        "Hochachka, Wesley M.",
+        "Kelling, Steve"
+      ],
+      "year": 2020,
+      "title": "Modeling avian full annual cycle distribution and population trends with citizen science data",
+      "journal": "Ecological Applications",
+      "volume": "30",
+      "issue": "3",
+      "page": ""
+    },
+    {
+      "key": "johnston2023mee",
+      "doi": "10.1111/2041-210X.13834",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Johnston, Alison",
+        "Matechou, Eleni",
+        "Dennis, Emily B."
+      ],
+      "year": 2023,
+      "title": "Outstanding challenges and future directions for biodiversity monitoring using citizen science data",
+      "journal": "Methods in Ecology and Evolution",
+      "volume": "14",
+      "issue": "1",
+      "page": "103-116"
+    },
+    {
+      "key": "amano2016biosci",
+      "doi": "10.1093/biosci/biw022",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Amano, Tatsuya",
+        "Lamming, James D. L.",
+        "Sutherland, William J."
+      ],
+      "year": 2016,
+      "title": "Spatial Gaps in Global Biodiversity Information and the Role of Citizen Science",
+      "journal": "BioScience",
+      "volume": "66",
+      "issue": "5",
+      "page": "393-400"
+    },
+    {
+      "key": "estien2023zenodo",
+      "doi": "10.5281/zenodo.10823314",
+      "registry": "DataCite",
+      "http_status": 200,
+      "authors": [
+        "Estien, Cesar"
+      ],
+      "year": 2023,
+      "title": "California HOLC grades with NDVI, impervious surface, and iNaturalist data (2017-2022)",
+      "journal": "Zenodo",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "schrimpf2021dryad",
+      "doi": "10.34990/FK2/BR3PVB",
+      "registry": "DataCite",
+      "http_status": 200,
+      "authors": [
+        "Koper, Nicola"
+      ],
+      "year": 2021,
+      "title": "Supplemental materials: Reduced human activity during COVID-19 alters avian land use across North America",
+      "journal": "Borealis",
+      "volume": "",
+      "issue": "",
+      "page": ""
+    },
+    {
+      "key": "kelling2019biosci",
+      "doi": "10.1093/biosci/biz010",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Kelling, Steve",
+        "Johnston, Alison",
+        "Bonn, Aletta",
+        "Fink, Daniel",
+        "Ruiz-Gutierrez, Viviana",
+        "Bonney, Rick",
+        "Fernandez, Miguel",
+        "Hochachka, Wesley M",
+        "Julliard, Romain",
+        "Kraemer, Roland",
+        "Guralnick, Robert"
+      ],
+      "year": 2019,
+      "title": "Using Semistructured Surveys to Improve Citizen Science Data for Monitoring Biodiversity",
+      "journal": "BioScience",
+      "volume": "69",
+      "issue": "3",
+      "page": "170-179"
+    },
+    {
+      "key": "geldmann2016ddi",
+      "doi": "10.1111/ddi.12477",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Geldmann, Jonas",
+        "Heilmann‐Clausen, Jacob",
+        "Holm, Thomas E.",
+        "Levinsky, Irina",
+        "Markussen, Bo",
+        "Olsen, Kent",
+        "Rahbek, Carsten",
+        "Tøttrup, Anders P."
+      ],
+      "year": 2016,
+      "title": "What determines spatial bias in citizen science? Exploring four recording schemes with different proficiency requirements",
+      "journal": "Diversity and Distributions",
+      "volume": "22",
+      "issue": "11",
+      "page": "1139-1149"
+    },
+    {
+      "key": "callaghan2019plosbio",
+      "doi": "10.1371/journal.pbio.3000357",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Callaghan, Corey T.",
+        "Rowley, Jodi J. L.",
+        "Cornwell, William K.",
+        "Poore, Alistair G. B.",
+        "Major, Richard E."
+      ],
+      "year": 2019,
+      "title": "Improving big citizen science data: Moving beyond haphazard sampling",
+      "journal": "PLOS Biology",
+      "volume": "17",
+      "issue": "6",
+      "page": "e3000357"
+    },
+    {
+      "key": "boakes2010plosbio",
+      "doi": "10.1371/journal.pbio.1000385",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Boakes, Elizabeth H.",
+        "McGowan, Philip J. K.",
+        "Fuller, Richard A.",
+        "Chang-qing, Ding",
+        "Clark, Natalie E.",
+        "O'Connor, Kim",
+        "Mace, Georgina M."
+      ],
+      "year": 2010,
+      "title": "Distorted Views of Biodiversity: Spatial and Temporal Bias in Species Occurrence Data",
+      "journal": "PLoS Biology",
+      "volume": "8",
+      "issue": "6",
+      "page": "e1000385"
+    },
+    {
+      "key": "callaghan2022ecosphere",
+      "doi": "10.1002/ecs2.3966",
+      "registry": "Crossref",
+      "http_status": 200,
+      "authors": [
+        "Callaghan, Corey T.",
+        "Bowler, Diana E.",
+        "Blowes, Shane A.",
+        "Chase, Jonathan M.",
+        "Lyons, Mitchell B.",
+        "Pereira, Henrique M."
+      ],
+      "year": 2022,
+      "title": "Quantifying effort needed to estimate species diversity from citizen science data",
+      "journal": "Ecosphere",
+      "volume": "13",
+      "issue": "4",
+      "page": ""
+    }
+  ]
+}
