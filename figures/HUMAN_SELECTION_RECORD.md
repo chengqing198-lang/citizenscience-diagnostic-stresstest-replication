@@ -1,7 +1,7 @@
 ﻿# Human Visual Selection Record
 
-- **Selected Suite**: **Variant B (*Nature / PNAS Editorial Precision*)** for all four main figures (`Fig. 1`–`Fig. 4`), selected by the author on `2026-12-07` after reviewing all 12 technically verified candidates (`4 figures x 3 variants`, `12/12 PASS` in `technical_qa_report.json`).
-- **Visual Grammar Source**: Okabe–Ito editorial palette, directional baseline-to-adjusted shift arrows, soft confidence ribbons, and bold lowercase `a`/`b` panel labels (`STYLE_PROVENANCE.md`).
+- **Selected Suite**: **Variant B (*Nature / PNAS Editorial Precision*)** for all four main figures (`Fig. 1`–`Fig. 4`), explicitly selected by the user (`"都选B"`) on `2026-12-07` after reviewing all 12 technically verified candidates (`4 figures x 3 variants`, `12/12 PASS` in `figure_candidates/technical_qa_report.json`).
+- **Visual Grammar Source**: Okabe–Ito editorial palette, directional baseline-to-adjusted shift arrows, soft confidence ribbons, and bold lowercase `a`/`b` panel labels (`figure_candidates/STYLE_PROVENANCE.md`).
 - **Technical Hygiene Verification**: Exact `159.20 mm` (`451.276 pt`) ISO A4 width at `1.000x`, `pdf.fonttype = 42`, `0` embedded or drawn rasters, `0` clipped text spans, `0` text overlaps, `600 DPI` RGB PNG.
 
 | Promoted Asset | Source Candidate | Size | SHA-256 |

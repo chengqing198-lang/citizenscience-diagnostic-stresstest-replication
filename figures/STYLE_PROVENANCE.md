@@ -1,4 +1,4 @@
-# Visual Grammar Provenance Log (Four-Study Citizen-Science Diagnostic Stress-Test)
+# Visual Grammar Provenance Log (Cross-Platform Citizen-Science Diagnostic Stress-Test)
 
 All three visual variants (`Variant A`, `Variant B`, `Variant C`) generated for Figures 1–4 derive their typography, axis geometry, uncertainty encoding, and restrained palettes exclusively from real, open-license scientific plotting packages and published journal replication repositories recorded in [`mined_replication_repos.json`](./mined_replication_repos.json). No copyrighted artwork or raster imagery is copied; every figure is compiled deterministically in pure TrueType vector code (`pdf.fonttype = 42`, `0` embedded bitmaps, exact `159.20 mm` ISO A4 text-column width).
 
