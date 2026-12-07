@@ -1,6 +1,7 @@
 {
   "seed": 20261206,
   "packages": {
+    "csaudit": "1.0.0",
     "numpy": "2.4.5",
     "pandas": "3.0.3",
     "statsmodels": "0.14.6",
@@ -8,11 +9,11 @@
     "pyreadr": "0.5.9"
   },
   "methods": {
-    "T1": "County and year-month FE. Separate effort is log1p(BT), log1p(BN). County-cluster CR1 and t(G-1). IV keeps singletons. LOPO fits ridge(alpha=10) without county FE, estimates cutoffs and scales on training provinces, and bootstraps paired province RMSE gains 10,000 times.",
-    "T2": "Grade A reference, city intercepts, HC3 normal inference. Raw observation counts include unnamed records. Rarefaction uses named records, 100 draws without replacement. Native richness is standardized within the native pool. Native share uses common all-species draws or a common coverage sample size. C80 uses interpolation only. Habitat controls and log outcomes use eligible complete cases. Log1p percent contrasts apply to one plus density; original-scale contrasts are also reported.",
-    "T3": "Fixed-alpha log-link NB2, unpenalized county FE, observed-information county CR1, two-sided t(G-1). Published medians are from a Bayesian random-intercept model. Sparse and shift masks are drawn once per checklist across species. Published significance means the archived interval excludes zero. Empirical retention requires matching its sign and p<0.05; failed fits remain in denominators.",
-    "T4": "All PAs enter coverage and concentration. Positive finite gis_area is required for density metrics. Lorenz curves rank each source separately and interpolate at exact 5-percent increments, with implicit origin (0,0). Taxon counts use distinct taxonKey within each source and stratum.",
-    "scorecard": "Gate 1 is original internal effort use, Gate 2 is ascertainment or spatial balance, Gate 3 is sampling support. Study-specific cutoffs are operational choices and all indicators precede regression. Endpoint columns use fitted contrasts or observed threshold sensitivities."
+    "T1": "County and year-month FE via csaudit.gate1_effort.fit_twfe_iv. Separate effort is log1p(BT), log1p(BN). County-cluster CR1 and t(G-1). IV keeps singletons. LOPO via csaudit.gate1_effort.lopo_effort_cv fits ridge(alpha=10) without county FE, estimates cutoffs and scales on training provinces, and bootstraps paired province RMSE gains 10,000 times.",
+    "T2": "Grade A reference, city intercepts, HC3 normal inference via csaudit.gate3_sparsity.fit_hc3_ols. Rarefaction uses csaudit.gate3_sparsity.fixed_k_rarefaction (100 draws without replacement) and csaudit.gate3_sparsity.coverage_rarefaction (C80 interpolation only).",
+    "T3": "Fixed-alpha log-link NB2 with profiled county FE and CR1 sandwich via csaudit.gate3_sparsity.fit_profiled_nb2_cr1; checklist balance via csaudit.gate2_aasbc.standardized_mean_differences.",
+    "T4": "All PAs enter coverage and concentration via csaudit.gate2_aasbc.concentration_metrics and csaudit.gate2_aasbc.lorenz_curve. Positive finite gis_area is required for density metrics.",
+    "scorecard": "Gate 1 is original internal effort use, Gate 2 is ascertainment or spatial balance, Gate 3 is sampling support; canonical verdicts classified via csaudit.scorecard.build_scorecard."
   },
   "table_rows": {
     "table1a_t1_zhang2026_effort_and_iv": 46,
@@ -6310,6 +6311,193 @@
       "comparison_survived": null,
       "denominator": null,
       "estimated": null
+    }
+  ],
+  "csaudit_scorecard": [
+    {
+      "study": "T1",
+      "verdict": "CONFOUNDED",
+      "failure_modes": [
+        "effort_confounding",
+        "attention_imbalance",
+        "under_sampling"
+      ],
+      "effect_survives": null,
+      "gate1_pass": false,
+      "gate2_pass": false,
+      "gate3_pass": false,
+      "gate1_metrics": {
+        "measure": "separate effort components used",
+        "value": 0.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "zero-imputed exposure fraction",
+        "value": 0.438123280605227,
+        "rule": "<= 0.1"
+      },
+      "gate3_metrics": {
+        "measure": "fraction with at most three observers",
+        "value": 0.6499097317744154,
+        "rule": "<= 0.4"
+      }
+    },
+    {
+      "study": "T2",
+      "verdict": "CONFOUNDED",
+      "failure_modes": [
+        "effort_confounding",
+        "under_sampling"
+      ],
+      "effect_survives": null,
+      "gate1_pass": false,
+      "gate2_pass": true,
+      "gate3_pass": false,
+      "gate1_metrics": {
+        "measure": "checklist effort used",
+        "value": 0.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "absolute log D:A median effort-density ratio",
+        "value": 0.21602091209070162,
+        "rule": "<= 0.22314355131420976"
+      },
+      "gate3_metrics": {
+        "measure": "fraction eligible at k=100",
+        "value": 0.4138418079096045,
+        "rule": ">= 0.8"
+      }
+    },
+    {
+      "study": "T3",
+      "verdict": "SURVIVES",
+      "failure_modes": [],
+      "effect_survives": null,
+      "gate1_pass": true,
+      "gate2_pass": true,
+      "gate3_pass": true,
+      "gate1_metrics": {
+        "measure": "fraction with both effort measures used",
+        "value": 1.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "maximum absolute pre/post SMD: land, air, road",
+        "value": 0.019895134765684747,
+        "rule": "<= 0.1"
+      },
+      "gate3_metrics": {
+        "measure": "median checklists per county-period",
+        "value": 500.0,
+        "rule": ">= 100"
+      }
+    },
+    {
+      "study": "T3-M2",
+      "verdict": "CONFOUNDED",
+      "failure_modes": [
+        "effort_confounding"
+      ],
+      "effect_survives": null,
+      "gate1_pass": false,
+      "gate2_pass": true,
+      "gate3_pass": true,
+      "gate1_metrics": {
+        "measure": "fraction with both effort measures used",
+        "value": 0.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "maximum absolute pre/post SMD: land, air, road",
+        "value": 0.019895134765684747,
+        "rule": "<= 0.1"
+      },
+      "gate3_metrics": {
+        "measure": "median checklists per county-period",
+        "value": 500.0,
+        "rule": ">= 100"
+      }
+    },
+    {
+      "study": "T3-M3",
+      "verdict": "UNDER-SAMPLED",
+      "failure_modes": [
+        "under_sampling"
+      ],
+      "effect_survives": null,
+      "gate1_pass": true,
+      "gate2_pass": true,
+      "gate3_pass": false,
+      "gate1_metrics": {
+        "measure": "fraction with both effort measures used",
+        "value": 1.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "maximum absolute pre/post SMD: land, air, road",
+        "value": 0.008095304159028543,
+        "rule": "<= 0.1"
+      },
+      "gate3_metrics": {
+        "measure": "median checklists per county-period",
+        "value": 25.0,
+        "rule": ">= 100"
+      }
+    },
+    {
+      "study": "T3-M4",
+      "verdict": "CONFOUNDED",
+      "failure_modes": [
+        "attention_imbalance"
+      ],
+      "effect_survives": null,
+      "gate1_pass": true,
+      "gate2_pass": false,
+      "gate3_pass": true,
+      "gate1_metrics": {
+        "measure": "fraction with both effort measures used",
+        "value": 1.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "maximum absolute pre/post SMD: land, air, road",
+        "value": 0.33922890029606667,
+        "rule": "<= 0.1"
+      },
+      "gate3_metrics": {
+        "measure": "median checklists per county-period",
+        "value": 416.5,
+        "rule": ">= 100"
+      }
+    },
+    {
+      "study": "T4",
+      "verdict": "CONFOUNDED",
+      "failure_modes": [
+        "effort_confounding",
+        "attention_imbalance",
+        "under_sampling"
+      ],
+      "effect_survives": null,
+      "gate1_pass": false,
+      "gate2_pass": false,
+      "gate3_pass": false,
+      "gate1_metrics": {
+        "measure": "checklist effort used",
+        "value": 0.0,
+        "rule": ">= 1"
+      },
+      "gate2_metrics": {
+        "measure": "fraction of CS records in top 5% of PAs",
+        "value": 0.9167431581274789,
+        "rule": "<= 0.5"
+      },
+      "gate3_metrics": {
+        "measure": "valid-area fraction exceeding 10 CS records/km2",
+        "value": 0.37704793433098,
+        "rule": ">= 0.5"
+      }
     }
   ]
 }
