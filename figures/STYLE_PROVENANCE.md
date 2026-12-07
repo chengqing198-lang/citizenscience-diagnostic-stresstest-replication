@@ -15,3 +15,7 @@ All three visual variants (`Variant A`, `Variant B`, `Variant C`) generated for 
 - **Print Font Ladder**: Panel tags `12.0 pt` bold; axis labels & subplot titles `10.0–10.5 pt`; tick labels `8.5–9.0 pt`; direct annotations `8.0–8.5 pt`.
 - **Vector Purity**: `pdf.fonttype = 42`, `ps.fonttype = 42`, `0` embedded raster bitmaps (`get_images(full=True) == 0`, `get_image_info() == 0`), companion `600 DPI` RGB PNGs.
 - **Human-First Selection Rule**: All 3 variants (`A`, `B`, `C`) for all 4 figures (`12` total) are verified for technical hygiene only and presented side-by-side to the user for human visual selection.
+
+## Release v1.2.0 Typography & Order Alignment (2026-12-07)
+
+- Unified all 4 pure-vector 159.20 mm figures to embedded TrueType Times New Roman (`pdf.fonttype = 42`, zero raster bitmaps, `#2B3236` `0.75 pt` spines) and ordered sequentially to match *Three checks for reanalysing citizen-science claims across four platforms* (`EXHIBIT_REMAP.json`).

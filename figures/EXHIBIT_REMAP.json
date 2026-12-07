@@ -1,0 +1,103 @@
+{
+  "sequence": [
+    {
+      "kind": "Table",
+      "number": 1,
+      "original_number": 3,
+      "description": "Protocol and failure modes"
+    },
+    {
+      "kind": "Figure",
+      "number": 1,
+      "original_number": 3,
+      "description": "Controlled eBird perturbations",
+      "files": [
+        {
+          "source": "../figures/Fig3.pdf",
+          "destination": "figures_ordered/Fig1.pdf",
+          "sha256": "6945a96501c192705b6fbcebc725c20378ecb1c23b581ed5b88377f437227afa",
+          "bytes": 65202
+        },
+        {
+          "source": "../figures/Fig3.png",
+          "destination": "figures_ordered/Fig1.png",
+          "sha256": "a58569ebd538f088c4e7cb070ac282d9825a3163f21ad2bf4f040b27c884bc8f",
+          "bytes": 614500
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "number": 2,
+      "original_number": 1,
+      "description": "Four-platform architecture"
+    },
+    {
+      "kind": "Figure",
+      "number": 2,
+      "original_number": 1,
+      "description": "China effort and province holdout",
+      "files": [
+        {
+          "source": "../figures/Fig1.pdf",
+          "destination": "figures_ordered/Fig2.pdf",
+          "sha256": "ac434d621227ba68868d52c44adb73743cbb6b24613563b1deab3d95a3427dc2",
+          "bytes": 66112
+        },
+        {
+          "source": "../figures/Fig1.png",
+          "destination": "figures_ordered/Fig2.png",
+          "sha256": "152a7d63157d04cf1807ccecc554bf6cac7aee3e7960a3d9b4711f0e6cbbf478",
+          "bytes": 486726
+        }
+      ]
+    },
+    {
+      "kind": "Figure",
+      "number": 3,
+      "original_number": 2,
+      "description": "Neighbourhood rarefaction",
+      "files": [
+        {
+          "source": "../figures/Fig2.pdf",
+          "destination": "figures_ordered/Fig3.pdf",
+          "sha256": "71929abb9ff3167b1c9b44f4c61a1f217da7bf924396a1a633ee1c744cb4fd31",
+          "bytes": 64781
+        },
+        {
+          "source": "../figures/Fig2.png",
+          "destination": "figures_ordered/Fig3.png",
+          "sha256": "6bfc20d970b02b374226a5d78b33c0527226d41277bbe1bf69d47bfe79c7d201",
+          "bytes": 480619
+        }
+      ]
+    },
+    {
+      "kind": "Figure",
+      "number": 4,
+      "original_number": 4,
+      "description": "Protected-area concentration and coverage",
+      "files": [
+        {
+          "source": "../figures/Fig4.pdf",
+          "destination": "figures_ordered/Fig4.pdf",
+          "sha256": "7143bd126e20f0d27c31b5f56c0ca9271632328251feadc43eb649c42a389e37",
+          "bytes": 65954
+        },
+        {
+          "source": "../figures/Fig4.png",
+          "destination": "figures_ordered/Fig4.png",
+          "sha256": "c3308f931bcf03201b07fbecc19b5704b613b4142aaeb4be2f0bbaa0d266740d",
+          "bytes": 787496
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "number": 3,
+      "original_number": 2,
+      "description": "Paired outcomes"
+    }
+  ],
+  "bibliography_sha256": "38447cab1204990d2aad0d3596e3d54126bce83bcda387b94b982481444a47e6"
+}
