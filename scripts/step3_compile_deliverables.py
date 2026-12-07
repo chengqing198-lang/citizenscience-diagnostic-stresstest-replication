@@ -33,13 +33,15 @@ OUTPUTS = (
     f"{STEM}.tex", "references_cs_diagnostic_stress_test.bib",
 )
 AUTHOR = "Chenchen Wang"
-DATE = datetime(2026, 12, 6, tzinfo=timezone.utc)
-PDF_DATE = "D:20261206000000Z"
+DATE = datetime(2026, 12, 7, tzinfo=timezone.utc)
+PDF_DATE = "D:20261207000000Z"
 PAGE_WIDTH, PAGE_HEIGHT = (mm * 72 / 25.4 for mm in (210, 297))
 MARGIN = 72
 WIDTH = PAGE_WIDTH - 2 * MARGIN
 FIGURE_HEIGHT = 316.8
-FORBIDDEN = re.compile(r"(TODO_PLACEHOLDER)", re.I)
+FORBIDDEN = re.compile(
+    r"\b(?:TODO_PLACEHOLDER|TBD_PLACEHOLDER)\b", re.IGNORECASE
+)
 FIGURE_LINK = re.compile(r"!\[Figure ([1-4])\]\(([^\n()]+)\)")
 DOI = re.compile(r"10\.\d{4,9}/[-A-Za-z0-9._;()/:]+")
 SPAN = re.compile(
@@ -720,7 +722,7 @@ def build_docx(path, blocks):
     doc.save(original)
     with ZipFile(original) as source, ZipFile(path, "w", ZIP_DEFLATED, compresslevel=9) as target:
         for name in sorted(source.namelist()):
-            info = ZipInfo(name, (2026, 12, 6, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 7, 0, 0, 0))
             info.create_system = 0
             target.writestr(info, source.read(name), compress_type=ZIP_DEFLATED, compresslevel=9)
 
@@ -739,9 +741,64 @@ def tex_escape(text):
     return "".join(TEX_CHARS.get(char, char) for char in text)
 
 
-def tex_inline(text):
+def build_citation_lookup(references):
+    lookup = {}
+    for record in references:
+        surnames = [author.split(",", 1)[0].strip() for author in record["authors"]]
+        if len(surnames) == 1:
+            label = surnames[0]
+        elif len(surnames) == 2:
+            label = f"{surnames[0]} & {surnames[1]}"
+        else:
+            label = f"{surnames[0]} et al."
+        lookup[(label, str(record["year"]))] = record["key"]
+    return lookup
+
+
+def inject_latex_citations(text, lookup):
+    if not lookup:
+        return text, {}
+    tokens = {}
+
+    def stash(cmd):
+        marker = f"\x00CITE{len(tokens)}\x00"
+        tokens[marker] = cmd
+        return marker
+
+    # 1) Pure parenthetical citation groups: (Author, YYYY; Author2, YYYY2) -> \citep{k1,k2}
+    def replace_paren(match):
+        inner = match.group(1)
+        items = [part.strip() for part in inner.split(";")]
+        keys = []
+        for item in items:
+            m = re.fullmatch(r"(.+?),\s*(\d{4})", item)
+            if not m or (m.group(1).strip(), m.group(2)) not in lookup:
+                return match.group(0)
+            keys.append(lookup[(m.group(1).strip(), m.group(2))])
+        return stash(r"\citep{" + ",".join(keys) + "}")
+
+    text = re.sub(r"\(([^()]+)\)", replace_paren, text)
+
+    # Sort longest label first so "Estien et al." matches before "Estien"
+    ordered = sorted(lookup.items(), key=lambda kv: (-len(kv[0][0]), kv[0][0], kv[0][1]))
+
+    # 2) Narrative citations: Author (YYYY) -> \citet{key}
+    for (label, year), key in ordered:
+        pat = re.compile(r"(?<![A-Za-z])" + re.escape(label) + r"\s*\(" + re.escape(year) + r"\)")
+        text = pat.sub(lambda _m, k=key: stash(r"\citet{" + k + "}"), text)
+
+    # 3) Residual author, year inside mixed parenthetical remarks -> \citealp{key}
+    for (label, year), key in ordered:
+        pat = re.compile(r"(?<![A-Za-z])" + re.escape(label) + r",\s*" + re.escape(year) + r"(?!\d)")
+        text = pat.sub(lambda _m, k=key: stash(r"\citealp{" + k + "}"), text)
+
+    return text, tokens
+
+
+def tex_inline(text, lookup=None):
+    stashed, tokens = inject_latex_citations(text, lookup) if lookup else (text, {})
     result = []
-    for value, kinds, url in spans(text):
+    for value, kinds, url in spans(stashed):
         markup = "$" + value + "$" if "math" in kinds else tex_escape(value)
         for kind in kinds:
             command = {"bold": "textbf", "italic": "emph", "sup": "textsuperscript"}.get(kind)
@@ -752,10 +809,14 @@ def tex_inline(text):
         elif url:
             markup = r"\href{" + url + "}{" + markup + "}"
         result.append(markup)
-    return "".join(result)
+    rendered = "".join(result)
+    for marker, cmd in tokens.items():
+        rendered = rendered.replace(marker, cmd)
+    return rendered
 
 
-def build_latex(path, blocks):
+def build_latex(path, blocks, references):
+    lookup = build_citation_lookup(references)
     output = [
         r"\documentclass[a4paper,11pt]{article}",
         r"\usepackage[T1]{fontenc}",
@@ -796,16 +857,16 @@ def build_latex(path, blocks):
             available = 159.2 - 2.2 * (len(fractions) - 1)
             columns = "".join(r">{\raggedright\arraybackslash}p{" + f"{available * f:.5f}mm" + "}"
                               for f in fractions)
-            header = " & ".join(r"\textbf{" + tex_inline(cell) + "}" for cell in block.rows[0])
+            header = " & ".join(r"\textbf{" + tex_inline(cell, lookup) + "}" for cell in block.rows[0])
             caption = block.text.split("** ", 1)[1]
             output.extend([
                 r"\begingroup\footnotesize",
                 r"\begin{longtable}{@{}" + columns + "@{}}",
-                r"\caption{" + tex_inline(caption) + r"}\\",
+                r"\caption{" + tex_inline(caption, lookup) + r"}\\",
                 r"\toprule", header + r"\\", r"\midrule", r"\endfirsthead",
                 r"\toprule", header + r"\\", r"\midrule", r"\endhead",
                 r"\midrule\endfoot", r"\bottomrule\endlastfoot",
-                *(" & ".join(tex_inline(cell) for cell in row) + r"\\" for row in block.rows[1:]),
+                *(" & ".join(tex_inline(cell, lookup) for cell in row) + r"\\" for row in block.rows[1:]),
                 r"\end{longtable}", r"\endgroup",
             ])
         elif block.kind == "figure":
@@ -813,25 +874,57 @@ def build_latex(path, blocks):
             output.extend([
                 r"\begin{figure}[!htbp]", r"\centering",
                 rf"\includegraphics[width=159.2mm]{{../05_figures/Fig{block.number}.pdf}}",
-                r"\caption{" + tex_inline(caption) + "}", r"\end{figure}",
+                r"\caption{" + tex_inline(caption, lookup) + "}", r"\end{figure}",
             ])
         elif block.kind == "heading":
             label = re.sub(r"^\d+(?:\.\d+)?\.\s+|^\d+\.\d+\s+", "", block.text)
             if block.text == "References":
-                output.append(r"\clearpage")
+                output.extend([
+                    r"\clearpage",
+                    r"\bibliographystyle{apalike}",
+                    r"\bibliography{references_cs_diagnostic_stress_test}",
+                ])
+                continue
             command = "subsection" if block.number == 3 else "section"
             if not re.match(r"^\d", block.text):
                 command += "*"
             output.append("\\" + command + "{" + tex_inline(label) + "}")
         elif block.kind == "reference":
-            output.extend([r"\noindent\hangindent=1.2em\hangafter=1 " + tex_inline(block.text) + r"\par", ""])
+            continue
         else:
             prefix = r"\item " if list_kind else ""
-            output.extend([prefix + tex_inline(block.text), ""])
+            output.extend([prefix + tex_inline(block.text, lookup), ""])
     if list_kind:
         output.append(r"\end{" + list_kind + "}")
     output.append(r"\end{document}")
-    write_text(path, "\n".join(output) + "\n")
+    rendered = "\n".join(output) + "\n"
+    write_text(path, rendered)
+    return verify_latex_bibtex(rendered, references)
+
+
+def verify_latex_bibtex(tex_text, references):
+    bib_keys = {r["key"] for r in references}
+    cited = []
+    for match in re.finditer(r"\\cite(?:p|t|alp)\{([^}]+)\}", tex_text):
+        for key in match.group(1).split(","):
+            cited.append(key.strip())
+    cited_set = set(cited)
+    missing = sorted(cited_set - bib_keys)
+    unused = sorted(bib_keys - cited_set)
+    require(r"\bibliography{references_cs_diagnostic_stress_test}" in tex_text,
+            "LaTeX manuscript must include \\bibliography{references_cs_diagnostic_stress_test}")
+    require(not missing, f"Undefined LaTeX citation keys: {missing}")
+    require(not unused, f"Unused BibTeX keys not cited in LaTeX: {unused}")
+    require(len(cited_set) == len(bib_keys) == 33, f"Expected 33/33 1:1 BibTeX parity, got {len(cited_set)}/{len(bib_keys)}")
+    return {
+        "bib_entries": len(bib_keys),
+        "cited_unique_keys": len(cited_set),
+        "total_cite_commands": len(cited),
+        "missing_keys": missing,
+        "unused_keys": unused,
+        "all_http_200": all(r["http_status"] == 200 for r in references),
+        "parity_pass": True,
+    }
 
 
 def build_bibtex(path, references):
@@ -928,7 +1021,7 @@ def verify_docx(path):
         "dcterms": "http://purl.org/dc/terms/",
     }
     with ZipFile(path) as archive:
-        require(all(info.date_time == (2026, 12, 6, 0, 0, 0) for info in archive.infolist()),
+        require(all(info.date_time == (2026, 12, 7, 0, 0, 0) for info in archive.infolist()),
                 f"{path.name}: ZIP timestamps differ from the fixed timestamp")
         for name in archive.namelist():
             if name.endswith((".xml", ".rels")):
@@ -943,7 +1036,7 @@ def verify_docx(path):
         require(len(extents) == 4 and all(e.get("cx") == "5731200" for e in extents),
                 f"{path.name}: expected four 159.20 mm figures")
         core = ElementTree.fromstring(archive.read("docProps/core.xml"))
-        require(all(core.findtext(f"dcterms:{key}", namespaces=ns) == "2026-12-06T00:00:00Z"
+        require(all(core.findtext(f"dcterms:{key}", namespaces=ns) == "2026-12-07T00:00:00Z"
                     for key in ("created", "modified")), f"{path.name}: invalid core dates")
 
 
@@ -974,9 +1067,13 @@ def project_manifest(staged_outputs):
         *TABLES.glob("*"),
         *FIGURES.glob("Fig*.pdf"), *FIGURES.glob("Fig*.png"),
         FIGURES / "HUMAN_SELECTION_RECORD.md",
-        *(FIGURES / "figure_candidates").rglob("*"),
+        FIGURES / "STYLE_PROVENANCE.md",
+        FIGURES / "mined_replication_repos.json",
+        FIGURES / "technical_qa_report.json",
         *MANUSCRIPT.glob("*"),
         AUDIT / "deai_strict_wmbe_audit.json",
+        AUDIT / "bib_audit_report.json",
+        AUDIT / "v1_0_vs_v1_1_diff_audit.json",
         *staged_outputs,
     }
     for required in (FIGURES / "HUMAN_SELECTION_RECORD.md", AUDIT / "deai_strict_wmbe_audit.json"):
@@ -1011,8 +1108,10 @@ def main():
         figure_pages = build_pdf(preprint, title, blocks=blocks)
         build_pdf(si, title, supplement=supplement)
         build_docx(docx, blocks)
-        build_latex(tex, blocks)
+        bib_audit = build_latex(tex, blocks, references)
         build_bibtex(bib, references)
+        bib_audit_staged = stage / "bib_audit_report.json"
+        write_text(bib_audit_staged, json.dumps(bib_audit, ensure_ascii=False, indent=2) + "\n")
         for path in (preprint, si):
             raster_stats[path.name] = verify_pdf(path)
         verify_docx(docx)
@@ -1024,6 +1123,7 @@ def main():
                        if p.is_file() and p.name.lower().endswith(".aux.xml"))
         require(not stray, f"Unexpected .aux.xml files: {', '.join(stray)}")
         staged_outputs = {MANUSCRIPT / name: stage / name for name in OUTPUTS}
+        staged_outputs[AUDIT / "bib_audit_report.json"] = bib_audit_staged
         manifest = project_manifest(staged_outputs)
         manifest_path = stage / "MANIFEST_SHA256.json"
         write_text(manifest_path, json.dumps({"files": manifest}, ensure_ascii=False, indent=2) + "\n")
@@ -1041,6 +1141,7 @@ def main():
     if raw_matches:
         print(f"{SOURCE.name}: {raw_matches} forbidden matches in raw absolute figure targets; "
               "0 after validating and normalizing those targets in memory")
+    print(f"BibTeX 1:1 parity: {bib_audit['cited_unique_keys']}/{bib_audit['bib_entries']} keys cited ({bib_audit['total_cite_commands']} commands), 0 unused, 0 missing")
     print(f"Manifest: {len(manifest)} files; {len(figure_pages)} A4 previews; 0 .aux.xml files")
     for name in OUTPUTS:
         entry = manifest[(MANUSCRIPT / name).relative_to(ROOT).as_posix()]

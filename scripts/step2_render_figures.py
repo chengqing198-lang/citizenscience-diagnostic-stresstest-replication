@@ -1,4 +1,4 @@
-"""Render the four Paper 3F figures in three print styles and audit the exports.
+"""Render the four cross-platform citizen-science stress-test figures in three print styles and audit the exports.
 
 Run with Python, Matplotlib, NumPy, Pillow and PyMuPDF installed. Paths are
 relative to this file. The frozen inputs are opened only for reading.
@@ -632,7 +632,7 @@ def png_qa(path):
 
 def export(fig, stem, stage):
     pdf, png = (stage / (stem+ext) for ext in (".pdf", ".png"))
-    fig.savefig(pdf, facecolor="#FFFFFF", metadata={"Creator": "Paper 3F",
+    fig.savefig(pdf, facecolor="#FFFFFF", metadata={"Creator": "cross-platform citizen-science stress-test",
                 "CreationDate": None, "ModDate": None})
     # Agg exports opaque RGBA. Write the companion as true 3-channel RGB,
     # preserving the canvas and the physical-resolution metadata.
