@@ -1,13 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite this software and the accompanying study when using the cross-platform citizen-science diagnostic stress-test pipeline, audited summary tables, or pure-vector figures."
-title: "When Do Citizen-Science Ecological Claims Survive Effort, Attention, and Sparsity Auditing? A Cross-Platform Diagnostic Stress-Test Across Four Flagship Studies — replication package"
+message: "Please cite this software and the accompanying study when using the three-check citizen-science diagnostic pipeline, audited summary tables, or pure-vector figures."
+title: "Three checks for reanalysing citizen-science claims across four platforms: replication package"
 type: software
 authors:
   - family-names: Wang
     given-names: Chenchen
     orcid: "https://orcid.org/0009-0005-4884-3861"
     email: "wangchengzhi22@mails.ucas.ac.cn"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/chengqing198-lang/citizenscience-diagnostic-stresstest-replication"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24909377"
+    description: "Software Concept DOI (Zenodo)"
+  - type: doi
+    value: "10.5281/zenodo.24909129"
+    description: "Preprint Concept DOI (Zenodo)"

@@ -101,10 +101,10 @@ def main() -> None:
     # Verify Zenodo metadata schema hygiene (no email key) & CFF scalar MIT license
     zmeta = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     assert "email" not in json.dumps(zmeta).lower(), "Unexpected email field in .zenodo.json"
-    assert zmeta["version"] == "1.1.0"
+    assert zmeta["version"] == "1.2.0"
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert re.search(r"^license:\s*MIT\s*$", cff, re.M), "Expected scalar license: MIT in CITATION.cff"
-    assert 'version: "1.1.0"' in cff
+    assert 'version: "1.2.0"' in cff
 
     print(f"Verified {len(manifest)} SHA-256 digests, 11 tables (5,562 rows), 33/33 1:1 BibTeX DOIs, csaudit integration, headline metrics, and 4 pure-vector figures.")
     print("ALL_REPLICATION_CHECKS_PASS")
