@@ -7,7 +7,7 @@ authors:
     given-names: Chenchen
     orcid: "https://orcid.org/0009-0005-4884-3861"
     email: "wangchengzhi22@mails.ucas.ac.cn"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/chengqing198-lang/citizenscience-diagnostic-stresstest-replication"

@@ -1,7 +1,7 @@
 {
   "title": "When Do Citizen-Science Ecological Claims Survive Effort, Attention, and Sparsity Auditing? A Cross-Platform Diagnostic Stress-Test Across Four Flagship Studies — replication package",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-07",
   "creators": [
     {
@@ -10,7 +10,7 @@
       "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences, Xishuangbanna 666303, China; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation, Menglun 666303, China; University of Chinese Academy of Sciences, Beijing 100049, China"
     }
   ],
-  "description": "Deterministic replication code, all 11 audited empirical summary tables (Tables S1-S11) and machine-readable metric summary across four flagship citizen-science studies (Zhang et al. 2026 Science; Estien et al. 2024 PNAS; Schrimpf et al. 2021 Science Advances; Mandeville et al. 2023 Communications Earth & Environment; 4.85 million pooled observational units), 33-reference verified bibliography, and four 159.2 mm pure-vector figures (Figs. 1-4).",
+  "description": "v1.1.0 deterministic replication package powered directly by the standalone open-source Python toolkit csaudit (v1.0.0; exact 0.0 numerical difference across all 11 audited CSV tables relative to v1.0.0). Contains end-to-end replication scripts, all 11 audited empirical summary tables (Tables S1-S11) and machine-readable metric summary across four flagship citizen-science studies (Zhang et al. 2026 Science; Estien et al. 2024 PNAS; Schrimpf et al. 2021 Science Advances; Mandeville et al. 2023 Communications Earth & Environment; 4.85 million pooled observational units), 33/33 1:1 BibTeX-verified bibliography, and four 159.2 mm pure-vector figures (Figs. 1-4).",
   "access_right": "open",
   "license": "MIT",
   "keywords": [
@@ -23,14 +23,21 @@
     "eBird",
     "iNaturalist",
     "GBIF",
-    "biodiversity monitoring"
+    "biodiversity monitoring",
+    "csaudit"
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24909130",
+      "identifier": "10.5281/zenodo.24909129",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/chengqing198-lang/csaudit",
+      "relation": "requires",
+      "resource_type": "software",
+      "scheme": "url"
     }
   ]
 }

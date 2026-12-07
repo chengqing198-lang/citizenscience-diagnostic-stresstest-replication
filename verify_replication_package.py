@@ -1,4 +1,4 @@
-"""Offline integrity verifier for the Cross-Platform Citizen-Science Diagnostic Stress-Test replication package."""
+"""Offline integrity verifier for the Cross-Platform Citizen-Science Diagnostic Stress-Test replication package (v1.1.0)."""
 import csv
 import hashlib
 import json
@@ -27,6 +27,10 @@ def main() -> None:
     names = [Path(rel).name for rel in manifest] + ["SHA256SUMS.json"]
     assert len(names) == len(set(names)), "Duplicate basenames found in repository."
     assert not list(ROOT.rglob("*.aux.xml")), "Unexpected .aux.xml sidecars found."
+
+    # Verify step1 imports csaudit directly
+    s1_txt = (ROOT / "scripts/step1_run_4study_diagnostic_stress_test.py").read_text(encoding="utf-8")
+    assert "from csaudit.gate1_effort import" in s1_txt and "from csaudit.gate3_sparsity import" in s1_txt
 
     # Verify all 11 audited CSV tables and exact row counts
     expected_rows = {
@@ -72,9 +76,11 @@ def main() -> None:
     assert abs(float(t4a[("global", "Global")]["cs_gini"]) - 0.968114) < 1e-5
     assert abs(float(t4a[("global", "Global")]["cs_top05"]) - 0.916743) < 1e-5
 
-    # Verify 33/33 Crossref/DataCite bibliography alignment
+    # Verify 33/33 Crossref/DataCite bibliography alignment & 1:1 BibTeX audit
     bib_json = json.loads((ROOT / "bibliography/verified_references_crossref.json").read_text(encoding="utf-8"))
     assert bib_json["verified"] == 33 and len(bib_json["references"]) == 33 and not bib_json["failed"]
+    bib_audit = json.loads((ROOT / "bibliography/bib_audit_report.json").read_text(encoding="utf-8"))
+    assert bib_audit["parity_pass"] and bib_audit["cited_unique_keys"] == 33 and not bib_audit["unused_keys"] and not bib_audit["missing_keys"]
     bib_txt = (ROOT / "bibliography/references.bib").read_text(encoding="utf-8")
     for ref in bib_json["references"]:
         assert ref["doi"].lower() in bib_txt.lower(), f"Missing DOI in references.bib: {ref['doi']}"
@@ -95,10 +101,12 @@ def main() -> None:
     # Verify Zenodo metadata schema hygiene (no email key) & CFF scalar MIT license
     zmeta = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     assert "email" not in json.dumps(zmeta).lower(), "Unexpected email field in .zenodo.json"
+    assert zmeta["version"] == "1.1.0"
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert re.search(r"^license:\s*MIT\s*$", cff, re.M), "Expected scalar license: MIT in CITATION.cff"
+    assert 'version: "1.1.0"' in cff
 
-    print(f"Verified {len(manifest)} SHA-256 digests, 11 tables (5,562 rows), 33 DOIs, headline metrics, and 4 pure-vector figures.")
+    print(f"Verified {len(manifest)} SHA-256 digests, 11 tables (5,562 rows), 33/33 1:1 BibTeX DOIs, csaudit integration, headline metrics, and 4 pure-vector figures.")
     print("ALL_REPLICATION_CHECKS_PASS")
 
 
